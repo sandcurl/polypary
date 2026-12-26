@@ -1,6 +1,6 @@
 use rune::{Cursor, Curve, Cx, Easing, El, Player};
 use rune_kit::shell::{SidebarToggle, SplitView};
-use rune_kit::{ControlSize, Kit, root};
+use rune_kit::{ControlSize, IconButton, IconButtonVariant, Kit, root};
 
 use super::App;
 use super::toolbar::toolbar;
@@ -8,9 +8,12 @@ use crate::features::canvas::board_view;
 use crate::features::files::side_panel;
 use crate::features::updates::restart_dialog;
 use crate::features::welcome::{no_file_open, welcome};
+use crate::shared::icons;
 
 pub const FRAME_INSET: f32 = 8.0;
 const PANEL_PADDING: f32 = 8.0;
+const TOGGLE: &str = "sidebar-toggle";
+const TOGGLE_SIZE: ControlSize = ControlSize::Large;
 const TOGGLE_PAST_WINDOW_BUTTONS: f32 = 16.0;
 const TOGGLE_EDGE: f32 = 18.0;
 const TOGGLE_GAP: f32 = 4.0;
@@ -31,7 +34,7 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
     app.canvas.is_dark.set(kit.dark);
 
     let toggle = SidebarToggle::new()
-        .size(ControlSize::Large)
+        .size(TOGGLE_SIZE)
         .past_lights(TOGGLE_PAST_WINDOW_BUTTONS)
         .edge(TOGGLE_EDGE)
         .gap(TOGGLE_GAP)
@@ -49,17 +52,32 @@ pub fn view(app: &App, cx: &mut Cx<App>) -> El {
     let mut overlays = Vec::new();
     restart_dialog(app, kit, &mut overlays);
 
-    let window = split
+    let mut window = split
         .toolbar(toolbar(app, kit))
         .titlebar_inset(cx.titlebar_inset())
         .frame_inset(FRAME_INSET)
         .toolbar_in_panel()
         .sidebar_padding(PANEL_PADDING, PANEL_PADDING)
         .sidebar_toggle(toggle)
+        .sidebar_toggle_key(TOGGLE)
         .reduced_motion(cx.is_reduced_motion())
         .build(kit);
+    use_our_sidebar_icon(&mut window, kit);
 
     root(window.hover_motion_within(HOVER_IN, HOVER_OUT), overlays)
+}
+
+/// Rune always draws its own icon in this button.
+fn use_our_sidebar_icon(window: &mut El, kit: &Kit) {
+    let mut button = IconButton::new(&icons::SIDEBAR)
+        .variant(IconButtonVariant::GhostMuted)
+        .control_size(TOGGLE_SIZE)
+        .build(kit);
+    let toggle = window.children.iter_mut().find(|child| child.key_ref() == Some(TOGGLE));
+
+    if let Some(toggle) = toggle {
+        toggle.children = std::mem::take(&mut button.children);
+    }
 }
 
 fn main_area(app: &App, film: Option<Player>, kit: &Kit) -> El {

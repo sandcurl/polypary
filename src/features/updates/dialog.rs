@@ -1,9 +1,9 @@
 use rune::{El, TextStyle, Tx, col, icon, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Dialog, DialogMetrics, Kit};
-use rune_theme_opencode::icons;
 
 use crate::app::App;
 use crate::shared::footer::VERSION;
+use crate::shared::icons;
 use crate::shared::logo::logo;
 
 const WIDTH: f32 = 400.0;
@@ -78,7 +78,7 @@ fn buttons(kit: &Kit) -> El {
         .control_size(ControlSize::Large)
         .on_press(|app: &mut App, _: &mut Tx| app.updates.keep_running());
     let restart = Button::new("Restart")
-        .icon(&icons::OUTLINE_ROTATE_CLOCKWISE)
+        .icon(&icons::RESTART)
         .variant(ButtonVariant::Contrast)
         .control_size(ControlSize::Large)
         .on_press(|app: &mut App, _: &mut Tx| app.updates.install());

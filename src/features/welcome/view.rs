@@ -1,17 +1,17 @@
 use rune::{El, Player, SurfaceFit, Tx, col, el, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
-use rune_theme_opencode::icons;
 
-use crate::app::{App, OpenKind};
+use crate::app::App;
 use crate::features::updates::{Opens, update_button};
 use crate::shared::footer::update_or_version;
+use crate::shared::icons;
 
 const FILM_SHAPE: f32 = 16.0 / 9.0;
 const FILM_SIDES: f32 = 64.0;
 const FILM_ABOVE_AND_BELOW: f32 = 144.0;
 const FILM_WIDTHS: (f32, f32) = (160.0, 1000.0);
 const FILM_TO_BUTTONS: f32 = 24.0;
-const BUTTON_WIDTH: f32 = 164.0;
+const BUTTON_SIDES: f32 = 20.0;
 const BUTTON_GAP: f32 = 10.0;
 const TEXT_GAP: f32 = 8.0;
 const TEXT_TO_BUTTONS: f32 = 12.0;
@@ -77,16 +77,16 @@ fn buttons(kit: &Kit) -> El {
         .control_size(ControlSize::ExtraLarge)
         .help("Open a file or folder")
         .shortcut("cmd+o")
-        .on_press(|app: &mut App, tx: &mut Tx| app.ask_for(OpenKind::Any, tx));
-    let example = Button::new("See an example")
+        .on_press(|app: &mut App, tx: &mut Tx| app.ask_what_to_open(tx));
+    let example = Button::new("Demo")
         .icon(&icons::CUBE)
         .variant(ButtonVariant::Neutral)
         .control_size(ControlSize::ExtraLarge)
-        .help("Open the example project")
+        .help("Open the demo project")
         .on_press(|app: &mut App, _: &mut Tx| app.open_example());
 
     row().gap(BUTTON_GAP).children([
-        open.build(kit).w(BUTTON_WIDTH).key("welcome open"),
-        example.build(kit).w(BUTTON_WIDTH).key("welcome demo"),
+        open.build(kit).px(BUTTON_SIDES).key("welcome open"),
+        example.build(kit).px(BUTTON_SIDES).key("welcome demo"),
     ])
 }

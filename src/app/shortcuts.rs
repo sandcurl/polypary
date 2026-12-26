@@ -1,7 +1,7 @@
 use rune::{KeyEvent, Tx};
 use rune_kit::shell;
 
-use super::{App, OpenKind};
+use super::App;
 
 const OPEN: char = 'o';
 const CLOSE: char = 'w';
@@ -9,8 +9,7 @@ const CLOSE: char = 'w';
 impl App {
     pub fn key(&mut self, key: &KeyEvent, tx: &mut Tx) -> bool {
         if key.is_command(OPEN) {
-            let kind = if key.mods.shift { OpenKind::Folder } else { OpenKind::Any };
-            self.ask_for(kind, tx);
+            self.ask_what_to_open(tx);
 
             return true;
         }

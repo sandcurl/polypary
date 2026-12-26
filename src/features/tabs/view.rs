@@ -3,10 +3,11 @@ use std::path::Path;
 use rune::{El, icon, row};
 use rune_kit::Kit;
 use rune_kit::shell::{TabItem, TabOrientation, TabOverflow, TabStrip};
-use rune_theme_opencode::{icons, tree_icons};
+use rune_theme_opencode::tree_icons;
 
 use super::{STRIP, Tab, Tabs};
 use crate::app::App;
+use crate::shared::icons;
 
 const TOOLBAR_BUTTONS: f32 = 180.0;
 const WINDOW_BUTTONS: f32 = 110.0;
@@ -31,7 +32,7 @@ pub fn tab_strip(app: &App, kit: &Kit) -> El {
         .overflow(TabOverflow::Scroll { fade_width: FADE })
         .row_height(HEIGHT)
         .gap(GAP)
-        .close_icon(&icons::XMARK_SMALL)
+        .close_icon(&icons::CLOSE)
         .hover_none(true)
         .fill(kit.c.bg_base)
         .on_select(|app: &mut App, id, _| app.show(id.into()))

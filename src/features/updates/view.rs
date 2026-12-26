@@ -1,11 +1,11 @@
 use rune::{Curve, Easing, El, Icon, TextStyle, Tx, el, icon, row, row_reverse, text};
 use rune_kit::{ControlSize, IconButton, IconButtonVariant, Kit, Loader, ProgressCircle};
-use rune_theme_opencode::icons;
 use rune_update::machine::View;
 
 use super::Updates;
 use crate::app::App;
 use crate::shared::footer::{STATUS_INSET, VERSION};
+use crate::shared::icons;
 
 const BUTTON: f32 = 24.0;
 const ICON: f32 = 12.0;
@@ -44,7 +44,7 @@ pub fn button_or_status(view: &View, updates: &Updates, opens: Opens, kit: &Kit)
             };
 
             match view {
-                View::Ready(new) => offer(pill, &icons::OUTLINE_ROTATE_CLOCKWISE, new, kit),
+                View::Ready(new) => offer(pill, &icons::RESTART, new, kit),
                 View::DownloadRequired(new) => offer(pill, &icons::DOWNLOAD, new, kit),
                 _ => downloading(pill, updates.downloaded(), kit),
             }

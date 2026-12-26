@@ -3,7 +3,6 @@ use std::rc::Rc;
 use rune::tok::TextStyle;
 use rune::{Color, El, Link, Tx, el, icon, row, text};
 use rune_kit::Kit;
-use rune_theme_opencode::icons;
 
 use super::code::code_view;
 use super::colors::{link_color, meaning, number_color, other_file_color};
@@ -15,6 +14,7 @@ use crate::features::board::{
     SIGNATURE_ROW, SMALL, TITLE, number_width,
 };
 use crate::shared::graph::LinkKind;
+use crate::shared::icons;
 
 const NUMBER: TextStyle = TextStyle::new(11.0, 500.0).mono().lh(CHIP_HEIGHT);
 const LINE_NUMBER: TextStyle = TextStyle::new(11.0, 400.0).mono().lh(ROW);

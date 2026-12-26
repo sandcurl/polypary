@@ -115,7 +115,7 @@ When a new version is out, a button with a blue dot takes the place of the versi
 
 ## Getting started
 
-1. Click "See an example" to try it on a small coffee shop project, or press <kbd>cmd</kbd> + <kbd>O</kbd> to open your own file or folder.
+1. Click "Demo" to try it on a small coffee shop project, or press <kbd>cmd</kbd> + <kbd>O</kbd> to open your own file or folder.
 2. Start at card 1 and follow the numbers down.
 3. Keep it open while you or an agent edit the file. It redraws every time the file is saved.
 

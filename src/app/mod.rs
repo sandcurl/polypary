@@ -20,7 +20,6 @@ use crate::features::updates::Updates;
 use crate::features::welcome::Film;
 use crate::shared::shipped::shipped;
 
-pub use dialogs::OpenKind;
 pub use view::FRAME_INSET;
 pub use window::run;
 
